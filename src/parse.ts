@@ -20,10 +20,10 @@ function toParseError(thrown: unknown): ParseError {
 }
 
 /**
- * Parse a PGN string into an array of games
- *
- * @param input
- */
+Parse a PGN string into an array of games
+
+@param input
+*/
 function parse(input: string, options?: ParseOptions): PGN[] {
   const cleaned = input.replace(/^\u{FEFF}/u, '').trim();
 

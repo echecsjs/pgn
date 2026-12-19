@@ -13,6 +13,8 @@ async function collect<T>(gen: AsyncGenerator<T>): Promise<T[]> {
   return results;
 }
 
+const BYTE_ORDER_MARK = '\u{FEFF}';
+
 const singleGame = `[Event "Test"]
 [White "A"]
 [Black "B"]
@@ -191,14 +193,14 @@ describe('stream()', () => {
 
   it('strips a UTF-8 BOM from the start of the first chunk', async () => {
     const pgn = '[Event "Test"]\n[Result "1-0"]\n\n1. e4 1-0';
-    const games = await collect(stream(fromArray(['\u{FEFF}' + pgn])));
+    const games = await collect(stream(fromArray([BYTE_ORDER_MARK + pgn])));
     expect(games).toHaveLength(1);
     expect(games[0]?.meta['Event']).toBe('Test');
   });
 
   it('strips a UTF-8 BOM when it arrives as its own chunk', async () => {
     const pgn = '[Event "Test"]\n[Result "1-0"]\n\n1. e4 1-0';
-    const games = await collect(stream(fromArray(['\u{FEFF}', pgn])));
+    const games = await collect(stream(fromArray([BYTE_ORDER_MARK, pgn])));
     expect(games).toHaveLength(1);
     expect(games[0]?.meta['Event']).toBe('Test');
   });

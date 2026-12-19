@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 
 import { parse } from '../index.js';
 
+const BYTE_ORDER_MARK = '\u{FEFF}';
+
 function readFile(path: string): string {
   const filename = require.resolve(path);
 
@@ -70,7 +72,7 @@ describe('PGN Parser', () => {
   });
 
   it('strips a UTF-8 BOM from the start of input', () => {
-    const withBom = '\u{FEFF}[Event "Test"]\n[Result "1-0"]\n\n1. e4 1-0';
+    const withBom = `${BYTE_ORDER_MARK}[Event "Test"]\n[Result "1-0"]\n\n1. e4 1-0`;
     const result = parse(withBom);
     expect(result).toHaveLength(1);
     expect(result[0]?.meta['Event']).toBe('Test');

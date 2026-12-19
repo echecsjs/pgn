@@ -47,19 +47,19 @@ const warnDeprecationOnce = (() => {
 })();
 
 /**
- * Stream-parse a PGN AsyncIterable or Web Streams ReadableStream, yielding
- * one PGN object per game. Memory usage stays proportional to one game at a time.
- *
- * @deprecated Use `parse()` instead, which already handles multi-game input.
- *   `stream()` will be removed in the next major version.
- *
- * @param input - Any AsyncIterable<string> or ReadableStream<string>
- *   (Node.js readable stream, fetch body piped through TextDecoderStream, etc.)
- * @param options - Optional. Pass `onError` to observe parse failures instead of
- *   silently skipping malformed games. Not called for truncated streams (input
- *   ending without a result token). Pass `onWarning` to observe spec-compliance
- *   issues (missing STR tags, move number mismatches, etc.).
- */
+Stream-parse a PGN AsyncIterable or Web Streams ReadableStream, yielding
+one PGN object per game. Memory usage stays proportional to one game at a time.
+
+@deprecated Use `parse()` instead, which already handles multi-game input.
+  `stream()` will be removed in the next major version.
+
+@param input - Any AsyncIterable<string> or ReadableStream<string>
+  (Node.js readable stream, fetch body piped through TextDecoderStream, etc.)
+@param options - Optional. Pass `onError` to observe parse failures instead of
+  silently skipping malformed games. Not called for truncated streams (input
+  ending without a result token). Pass `onWarning` to observe spec-compliance
+  issues (missing STR tags, move number mismatches, etc.).
+*/
 export async function* stream(
   input: AsyncIterable<string> | StringReadableStream,
   options?: ParseOptions,
