@@ -1,14 +1,14 @@
 /**
- * Explicit unit tests for SAN move parsing.
- *
- * These complement the snapshot tests by asserting the exact output shape for
- * each grammar alternative. Snapshots catch regressions but silently bake in
- * bugs present at generation time — these tests pin the correct behaviour from
- * first principles.
- *
- * Each test parses a minimal single-game PGN and inspects the first white move
- * (moves[0][1]) or first black move (moves[0][2]).
- */
+Explicit unit tests for SAN move parsing.
+
+These complement the snapshot tests by asserting the exact output shape for
+each grammar alternative. Snapshots catch regressions but silently bake in
+bugs present at generation time — these tests pin the correct behaviour from
+first principles.
+
+Each test parses a minimal single-game PGN and inspects the first white move
+(moves[0][1]) or first black move (moves[0][2]).
+*/
 
 import { describe, expect, it } from 'vitest';
 
@@ -17,6 +17,8 @@ import { parse } from '../index.js';
 /**
 Parse a move string as white's first move and return the Notation object.
 */
+const PLUS_MINUS_SIGN = '\u{B1}';
+
 function white(san: string) {
   const games = parse(`[Event "T"]\n[Result "1-0"]\n\n1. ${san} 1-0`);
   return games[0]?.moves[0]?.[1];
@@ -414,8 +416,8 @@ describe('NAG nag_import', () => {
   });
 
   it('parses ± (U+00B1) as annotation', () => {
-    expect(white('e4\u{B1}')).toMatchObject({
-      annotations: ['\u{B1}'],
+    expect(white(`e4${PLUS_MINUS_SIGN}`)).toMatchObject({
+      annotations: [PLUS_MINUS_SIGN],
       piece: 'pawn',
       to: 'e4',
     });
