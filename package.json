@@ -89,13 +89,6 @@
     "test:coverage": "pnpm run test --coverage",
     "test:watch": "pnpm run test --watch"
   },
-  "pnpm": {
-    "overrides": {
-      "glob": "^10.5.0",
-      "rollup": "^4.59.0",
-      "vite": "^6.4.1"
-    }
-  },
   "peerDependencies": {
     "@echecs/san": "^3.0.0"
   },
