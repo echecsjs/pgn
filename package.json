@@ -81,7 +81,7 @@
     "grammar:compile": "peggy --format commonjs -o src/grammar.cjs src/grammar.pegjs",
     "grammar:test": "pnpm grammar:compile && peggy --format commonjs -o src/grammar.cjs --test-file ./test.pgn src/grammar.pegjs",
     "lint": "pnpm run lint:style && pnpm run lint:types",
-    "lint:ci": "pnpm run lint:style --max-warnings 0 && pnpm run lint:types",
+    "lint:ci": "eslint \"src/**/*.{ts,tsx}\" \"*.mjs\" --max-warnings 0 && pnpm run lint:types",
     "lint:style": "eslint \"src/**/*.{ts,tsx}\" \"*.mjs\" --fix",
     "lint:types": "tsc --noEmit --project tsconfig.src.json && tsc --noEmit --project tsconfig.test.json",
     "prepare": "husky && pnpm run build",
