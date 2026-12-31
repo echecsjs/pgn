@@ -8,6 +8,13 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Fixed
+
+- `stringify()` no longer drops leading zeros in `[%clk]` fractional seconds
+  below 0.1s. Clock values like `1.05` were serialized as `0:00:01.5`, inflating
+  the fraction 10× (100× below 0.01s) and corrupting `parse()` → `stringify()` →
+  `parse()` round-trips.
+
 ## [5.0.0] - 2026-05-28
 
 ### Changed

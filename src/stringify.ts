@@ -23,7 +23,7 @@ function secondsToClk(seconds: number): string {
   const sString =
     sFrac === 0
       ? String(sWhole).padStart(2, '0')
-      : `${String(sWhole).padStart(2, '0')}.${String(sFrac).replace(/0+$/, '')}`;
+      : `${String(sWhole).padStart(2, '0')}.${String(sFrac).padStart(3, '0').replace(/0+$/, '')}`;
 
   return `${String(h)}:${String(m).padStart(2, '0')}:${sString}`;
 }
