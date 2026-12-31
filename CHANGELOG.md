@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Fixed
+
+- Recognized clock annotations with whitespace before the closing bracket,
+  including line breaks in wrapped comments.
+
 ## [5.0.1] - 2026-12-31
 
 ### Fixed
