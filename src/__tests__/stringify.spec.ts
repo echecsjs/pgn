@@ -327,6 +327,48 @@ describe('stringify', () => {
       expect(stringify(game!)).toContain('[%clk 0:59:59.9]');
     });
 
+    it('preserves leading zero in fractional seconds below 0.1s', () => {
+      // 1.05 seconds = 0:00:01.05, not 0:00:01.5 (#829)
+      const [game] = parse('1. e4 { [%clk 0:00:01.5] } e5 1-0');
+      game!.moves[0]![1]!.clock = 1.05;
+      expect(stringify(game!)).toContain('[%clk 0:00:01.05]');
+    });
+
+    it('preserves two leading zeros at millisecond precision', () => {
+      // 1.005 seconds = 0:00:01.005 (#829)
+      const [game] = parse('1. e4 { [%clk 0:00:01.5] } e5 1-0');
+      game!.moves[0]![1]!.clock = 1.005;
+      expect(stringify(game!)).toContain('[%clk 0:00:01.005]');
+    });
+
+    it('preserves leading zeros when whole seconds are zero', () => {
+      // 0.05 seconds = 0:00:00.05 (#829)
+      const [game] = parse('1. e4 { [%clk 0:00:01.5] } e5 1-0');
+      game!.moves[0]![1]!.clock = 0.05;
+      expect(stringify(game!)).toContain('[%clk 0:00:00.05]');
+    });
+
+    it('preserves leading zeros with non-zero minutes', () => {
+      // 60.09 seconds = 0:01:00.09 (#829)
+      const [game] = parse('1. e4 { [%clk 0:00:01.5] } e5 1-0');
+      game!.moves[0]![1]!.clock = 60.09;
+      expect(stringify(game!)).toContain('[%clk 0:01:00.09]');
+    });
+
+    it('preserves leading zeros across the hour boundary', () => {
+      // 3601.05 seconds = 1:00:01.05 (#829)
+      const [game] = parse('1. e4 { [%clk 0:00:01.5] } e5 1-0');
+      game!.moves[0]![1]!.clock = 3601.05;
+      expect(stringify(game!)).toContain('[%clk 1:00:01.05]');
+    });
+
+    it('round-trips sub-0.1s fractional clock values', () => {
+      // 0:00:01.05 must still parse as 1.05 after a stringify cycle (#829)
+      const [first] = parse('1. e4 { [%clk 0:00:01.05] } e5 1-0');
+      const [second] = parse(stringify(first!));
+      expect(second!.moves[0]![1]!.clock).toBe(1.05);
+    });
+
     it('serializes no-moves game without leading space before result', () => {
       const pgn = '[Result "*"]\n\n*';
       const [game] = parse(pgn);
