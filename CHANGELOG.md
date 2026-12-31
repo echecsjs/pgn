@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [5.0.1] - 2026-12-31
+
 ### Fixed
 
 - `stringify()` no longer drops leading zeros in `[%clk]` fractional seconds
