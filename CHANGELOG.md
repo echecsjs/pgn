@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [5.0.2] - 2027-01-01
 
 ### Fixed
 
@@ -468,7 +468,9 @@ and this project adheres to
 - New grammar supporting the full PGN specification including RAV (recursive
   annotated variations) and NAG (numeric annotation glyphs)
 
-[unreleased]: https://github.com/echecsjs/pgn/compare/v5.0.0...HEAD
+[unreleased]: https://github.com/echecsjs/pgn/compare/v5.0.2...HEAD
+[5.0.2]: https://github.com/echecsjs/pgn/compare/v5.0.1...v5.0.2
+[5.0.1]: https://github.com/echecsjs/pgn/compare/v5.0.0...v5.0.1
 [5.0.0]: https://github.com/echecsjs/pgn/compare/v4.0.0...v5.0.0
 [4.0.0]: https://github.com/echecsjs/pgn/compare/v3.12.2...v4.0.0
 [3.12.2]: https://github.com/echecsjs/pgn/compare/v3.12.1...v3.12.2
