@@ -537,6 +537,21 @@ describe('comment commands', () => {
     expect(result[0]?.moves[0]?.[1]?.comment).toBeUndefined();
   });
 
+  it.each([' ', '\n'])(
+    'parses a fractional clock with %j before the closing bracket',
+    (space) => {
+      const [game] = parse(`1. e4 { book [%clk 0:00:01.005${space}] } e5 1-0`);
+      expect(game?.moves[0]?.[1]?.clock).toBe(1.005);
+      expect(game?.moves[0]?.[1]?.comment).toBe('book');
+    },
+  );
+
+  it('leaves a clock with extra text inside the brackets untouched', () => {
+    const [game] = parse('1. e4 { [%clk 0:00:01.005 extra] } e5 1-0');
+    expect(game?.moves[0]?.[1]?.clock).toBeUndefined();
+    expect(game?.moves[0]?.[1]?.comment).toBe('[%clk 0:00:01.005 extra]');
+  });
+
   // Group 4: Text immediately after ] with no space
   it('parses command followed immediately by text without leading space', () => {
     const pgn = '1. e4 { [%cal Ye4e8] comment } e5 1-0';

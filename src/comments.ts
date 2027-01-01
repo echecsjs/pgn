@@ -11,7 +11,7 @@ import type {
 
 const CAL_CSL_RE = /\[%(?:cal|csl)\s*([^[\]]*)\]/gi;
 
-const CLK_RE = /\[%clk\s+(\d+):(\d{2}):(\d{2}(?:\.\d+)?)\]/i;
+const CLK_RE = /\[%clk\s+(\d+):(\d{2}):(\d{2}(?:\.\d+)?)\s*\]/i;
 
 const EVAL_RE =
   /\[%eval\s+(?:#([+-]?\d+)|([+-]?(?:\d+\.?\d*|\.\d+)))(?:,(\d+))?\]/i;
