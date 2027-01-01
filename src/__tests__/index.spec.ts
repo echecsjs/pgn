@@ -552,6 +552,30 @@ describe('comment commands', () => {
     expect(game?.moves[0]?.[1]?.comment).toBe('[%clk 0:00:01.005 extra]');
   });
 
+  it.each([' ', '\n'])(
+    'parses an eval with %j before the closing bracket',
+    (space) => {
+      const [game] = parse(`1. e4 { book [%eval 0.5${space}] } e5 1-0`);
+      expect(game?.moves[0]?.[1]?.eval).toEqual({ type: 'cp', value: 0.5 });
+      expect(game?.moves[0]?.[1]?.comment).toBe('book');
+    },
+  );
+
+  it('parses an eval with mate, depth, and trailing whitespace', () => {
+    const [game] = parse('1. e4 { [%eval #2,5 ] } e5 1-0');
+    expect(game?.moves[0]?.[1]?.eval).toEqual({
+      type: 'mate',
+      value: 2,
+      depth: 5,
+    });
+  });
+
+  it('leaves an eval with extra text inside the brackets untouched', () => {
+    const [game] = parse('1. e4 { [%eval 0.5 extra] } e5 1-0');
+    expect(game?.moves[0]?.[1]?.eval).toBeUndefined();
+    expect(game?.moves[0]?.[1]?.comment).toBe('[%eval 0.5 extra]');
+  });
+
   // Group 4: Text immediately after ] with no space
   it('parses command followed immediately by text without leading space', () => {
     const pgn = '1. e4 { [%cal Ye4e8] comment } e5 1-0';
